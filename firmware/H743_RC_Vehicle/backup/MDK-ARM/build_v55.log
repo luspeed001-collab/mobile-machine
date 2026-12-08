@@ -1,0 +1,15 @@
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'RC_Vehicle'
+compiling rc_vehicle.c...
+..\Bsp\Src\rc_vehicle.c(190): warning:  #550-D: variable "car_roll"  was set but never used
+  static int32_t car_units[STEER_AXES], car_share[STEER_AXES], car_roll[STEER_AXES];
+..\Bsp\Src\rc_vehicle.c(191): warning:  #550-D: variable "car_left"  was set but never used
+  static float car_left, car_right; /* tightest curvature each way that the steering limits allow */
+..\Bsp\Src\rc_vehicle.c(191): warning:  #550-D: variable "car_right"  was set but never used
+  static float car_left, car_right; /* tightest curvature each way that the steering limits allow */
+..\Bsp\Src\rc_vehicle.c: 3 warnings, 0 errors
+linking...
+Program Size: Code=39560 RO-data=1556 RW-data=268 ZI-data=6788  
+FromELF: creating hex file...
+".\Objects\RC_Vehicle.axf" - 0 Error(s), 3 Warning(s).
+Build Time Elapsed:  00:00:01

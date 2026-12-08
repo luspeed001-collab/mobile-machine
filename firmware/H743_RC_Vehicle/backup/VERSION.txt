@@ -1,0 +1,29 @@
+RC Vehicle stable firmware snapshot
+Version: V55
+Date: 2026-12-08
+
+Validated behavior:
+- Four-wheel crab translation in forward, reverse, lateral and diagonal directions.
+- Opposite equivalent vectors keep the steering orientation and reverse the hub motors.
+- Full-left to full-right transitions no longer command a 180-degree steering move.
+- A 60 ms stable-angle filter rejects transient joystick angles during fast reversals.
+- Steering targets are dispatched from one common four-axis snapshot.
+- Released right stick stops the hubs and holds the last steering direction.
+- CH1 endpoints are calibrated independently: left about 1040, centre 1500, right about 1850.
+- Pure lateral commands snap to 90 degrees to reject measured CH3 gimbal cross-talk.
+
+Parameters:
+- Steering maximum speed: 540 wheel degrees/s (750000 units/s).
+- Steering acceleration/deceleration: 1350 wheel degrees/s^2 (1875000 units/s^2).
+- Hub maximum speed: 300 rpm.
+- Hub acceleration: 150 rpm/s.
+- Hub deceleration: 600 rpm/s.
+
+Build:
+- Keil target: RC_Vehicle
+- 0 errors, 3 existing unused-variable warnings.
+- Firmware images: MDK-ARM/Objects/RC_Vehicle.hex and RC_Vehicle.axf.
+
+Calibration:
+- Full 0x081E0000..0x081FFFFF sector is included before and after the V55 flash.
+- The two calibration images were byte-for-byte identical after flashing.

@@ -1,0 +1,25 @@
+# Keil-generated output not deliberately included in the stable snapshot
+**/MDK-ARM/Listings/
+**/MDK-ARM/RTE/
+**/MDK-ARM/*.uvguix.*
+**/MDK-ARM/*.scvd
+**/MDK-ARM/*.map
+**/MDK-ARM/*.lst
+**/MDK-ARM/*.d
+**/MDK-ARM/*.o
+**/MDK-ARM/*.crf
+**/MDK-ARM/*.lnp
+**/MDK-ARM/*.htm
+
+# Python and editor caches
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.vscode/
+
+# Temporary files
+*.tmp
+*.temp
+*.qkdownloading
+Thumbs.db
+Desktop.ini
