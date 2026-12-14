@@ -94,7 +94,7 @@ Keil 工程 `MDK-ARM\CAN1_BusProbe.uvprojx`，目标 `RC_Vehicle`，输出 `MDK-
 
 ## 汽车式转向（版本 19，运动学模型）
 
-版本 19 在 2026-11-24 15:44 烧录，当时还没有上过实机；2026-11-25 烧录版本 20 前读取到版本 19 曾三次许可、三次停止，最后一次从运行状态停止。模型在 `Bsp\Src\car_model.c`（纯计算，和电机、限位、故障处理无关），逆解公式借自 WPILib 的 `SwerveDriveKinematics`（`借鉴代码\WPILib_C_Swerve` 里的 C 移植，许可见该目录的 `LICENSE-WPILib.txt`）。
+版本 19 在 2026-11-24 15:44 烧录，当时还没有上过实机；2026-11-25 烧录版本 20 前读取到版本 19 曾三次许可、三次停止，最后一次从运行状态停止。模型在 `Bsp/Src/car_model.c`（纯计算，和电机、限位、故障处理无关）。逆解公式经 C 移植改编自 WPILib 的 `SwerveDriveKinematics`，见[随附的 WPILib 许可](../../licenses/WPILib.txt)及[第三方声明](../../THIRD_PARTY_NOTICES.md)。
 
 **车体尺寸**（从 `高速移动平台三维图纸和对应产品图片\高速移动平台（20261117）.stp` 里量的；这个文件是按单个零件导出的，没有零件名，尺寸是按圆柱面的轴线找出来的）：
 
