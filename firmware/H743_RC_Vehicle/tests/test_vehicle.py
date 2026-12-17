@@ -280,7 +280,7 @@ def test_crab_right_stick_horizontal_sets_one_parallel_wheel_angle():
     assert all(abs(value - 125000) <= 1 for value in right), right
 
 
-def test_ackermann_stick_release_returns_straight_and_stops_wheels():
+def test_crab_stick_release_keeps_angle_and_stops_wheels():
     rig = Rig()
     rig.config(car=1, hold=1, range_units=125000, hub_on=1)
     assert rig.arm() and wheels_running(rig)
@@ -288,11 +288,12 @@ def test_ackermann_stick_release_returns_straight_and_stops_wheels():
     assert any(abs(rig.axis(node, "command_units")) > 10000 for node in NODES)
     assert any(abs(value) > 0 for value in targets(rig))
 
-    # The logic rig uses a deliberately slow 5 wheel-deg/s profile, so allow
-    # the largest front-wheel angle to travel fully back to zero.
+    demand = rig.get("demand_units")
+    angles = tuple(rig.axis(node, "command_units") for node in NODES)
+    assert abs(demand) > 10000 and all(abs(a) > 10000 for a in angles)
     rig.run(20000, permit=2000, steer=1500, drive=1500)
-    assert rig.get("state") == 4 and rig.get("demand_units") == 0
-    assert all(abs(rig.axis(node, "command_units")) < 1000 for node in NODES)
+    assert rig.get("state") == 4 and rig.get("demand_units") == demand
+    assert tuple(rig.axis(node, "command_units") for node in NODES) == angles
     assert targets(rig) == (0, 0, 0, 0)
 
 

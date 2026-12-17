@@ -2,6 +2,16 @@
 
 Keil 工程 `MDK-ARM\CAN1_BusProbe.uvprojx`，目标 `RC_Vehicle`，输出 `MDK-ARM\Objects\RC_Vehicle.hex`。
 
+### 离线仿真
+
+在本目录运行以下命令。已有仿真依赖时可跳过安装。脚本执行 `MDK-ARM/Objects/RC_Vehicle.axf`，修改 C 源码后需先重新编译。测试使用模拟驱动器，不连接实车。
+
+```powershell
+python -m pip install -r tests/requirements.txt
+python tests/test_abs_origin.py
+python tests/test_vehicle.py
+```
+
 绝对零点维护：遥控器在线、SWA 保持停止档且三个摇杆回中时，可运行
 `python tools\steer_calibrate.py --port COMx --jog3`。`+`/`-` 每次只让左后转向
 节点 3 低速移动约 1°轮角；节点 1、2、4 和轮毂节点 5、6 不使能。10 秒无新命令、

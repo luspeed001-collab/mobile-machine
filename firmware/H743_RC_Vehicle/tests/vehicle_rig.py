@@ -10,7 +10,12 @@ import struct
 import sys
 import zlib
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tmp" / "homing_test_deps"))
+# Optional local packages for the original bench workspace and its Git checkout.
+project = Path(__file__).resolve().parents[1]
+workspace = project.parents[2] if project.parent.name == "firmware" else project.parent
+deps = workspace / "tmp" / "homing_test_deps"
+if deps.is_dir():
+    sys.path.append(str(deps))
 from elftools.elf.elffile import ELFFile
 from unicorn import Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_MODE_MCLASS, UC_MODE_THUMB
 from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0
